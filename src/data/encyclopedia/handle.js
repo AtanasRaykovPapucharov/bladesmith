@@ -1,0 +1,42 @@
+import { t } from '../tr.js'
+import { a } from './history.js'
+const h = a('handle')
+
+export default [
+  h('wood', 'materials/walnut', 'typical', t('Дърво', 'Wood'),
+    t('Най-топлият материал за ръката и най-живият: работи с въздуха около себе си.', 'The warmest material for the hand and the most alive: it moves with the air around it.'),
+    [t('Дървото се свива и разширява напречно на влакната. Затова заготовките отлежават и се използват при влажност около 6–10 %.', 'Wood shrinks and swells across the grain, so blanks are seasoned and used at roughly 6–10 % moisture content.'), t('Плътни видове като чемшир и маслина издържат повече. Меките се пазят с масло, восък или стабилизиране.', 'Dense species such as boxwood and olive last longer. Softer ones are protected with oil, wax or stabilising.')],
+    [t('Прахът от много тропически видове е алерген.', 'Dust from many tropical species is an allergen.')], { rel: ['stabilized-wood', 'handle-fitting'], knives: ['puukko', 'paring', 'gabrovo'], refs: [] }),
+  h('stabilized-wood', 'materials/stab', 'fact', t('Стабилизирано дърво', 'Stabilised wood'),
+    t('Дърво, чиято празнота е запълнена със смола.', 'Wood whose emptiness has been filled with resin.'),
+    [t('Сухата заготовка се потапя в термореактивна смола под вакуум, после се втвърдява с топлина. Багрила могат да превърнат дефектното дърво в бижу.', 'A dry blank is immersed in thermosetting resin under vacuum, then cured by heat. Dyes can turn defective timber into a jewel.'), t('Най-добре се стабилизират порести, шарени видове: топола, клен, бреза. Мазните дървета трудно приемат смола.', 'Porous, figured species take it best: poplar, maple, birch. Oily woods resist resin.')],
+    [t('Първо сушене, после смола: остатъчната влага разваля целия процес.', 'Dry first, resin second: leftover moisture ruins the whole process.')], { rel: ['wood', 'synthetic-materials'], knives: ['customdrop', 'petty'], refs: [] }),
+  h('micarta', 'materials/micarta', 'fact', t('Микарта', 'Micarta'),
+    t('От електроизолатор за началото на XX век до любимец на работните ножове.', 'From an early-20th-century electrical insulator to a favourite of working knives.'),
+    [t('Слоеве лен, памук или хартия се пресоват с фенолна смола. При заобляне слоевете образуват контурни линии като на топографска карта.', 'Layers of linen, cotton or paper are pressed with phenolic resin. When rounded, the layers form contour lines like a topographic map.'), t('Матово шлайфаната микарта става по-захватлива, когато е мокра. С времето потъмнява от ръката.', 'Matt-sanded micarta grips better when wet. Over time it darkens from the hand.')],
+    [t('Micarta е търговско име, разработено в Westinghouse около 1910 г.', 'Micarta is a trade name, developed at Westinghouse around 1910.')], { rel: ['g10', 'synthetic-materials'], knives: ['bushcraft'], refs: [] }),
+  h('g10', 'materials/g10', 'fact', t('G10', 'G10'),
+    t('Стъклоплат и епоксид: почти вечен и съвсем безразличен към времето.', 'Glass cloth and epoxy: almost eternal and quite indifferent to weather.'),
+    [t('Не поема вода, не се свива и държи резби. Цветните слоеве позволяват строги, графични дръжки.', 'It takes up no water, does not shrink and holds threads. Coloured layers allow strict, graphic handles.'), t('Прахът съдържа фини стъклени частици. Работи се с вода, аспирация и респиратор клас FFP3 или P100.', 'The dust contains fine glass particles. Work wet, with extraction and an FFP3 or P100 respirator.')],
+    [t('Същият клас материал се използва за печатни платки.', 'The same class of material is used for circuit boards.')], { rel: ['micarta', 'workshop-safety'], knives: ['outdoor'], refs: ['osha'] }),
+  h('carbon-fiber', 'materials/carbon', 'fact', t('Въглеродни влакна', 'Carbon fibre'),
+    t('Лекота, коравина и светлина, която се движи по тъканта.', 'Lightness, stiffness and light that moves across the weave.'),
+    [t('Композит от тъкани въглеродни влакна и епоксид. Приложим е там, където всеки грам се брои, но е по-хладен и по-гладък в ръката.', 'A composite of woven carbon fibres and epoxy, used where every gram counts, though cooler and smoother in the hand.'), t('Реже се с диамантени инструменти. Фините влакна дразнят кожата и дихателните пътища.', 'It is cut with diamond tools. Fine fibres irritate skin and airways.')],
+    [t('Провежда ток: пази машините и контактите от праха му.', 'It conducts electricity: keep its dust away from motors and sockets.')], { rel: ['g10', 'synthetic-materials'], knives: ['carbonedc'], refs: ['osha'] }),
+  h('bone', 'materials/bone', 'fact', t('Кост', 'Bone'),
+    t('Най-старата дръжка: плътна, бяла и търпелива.', 'The oldest handle: dense, white and patient.'),
+    [t('Използва се главно говежда пищялна кост, добре почистена, обезмаслена и изсушена. С годините придобива топъл меден тон.', 'Mostly cattle shin bone is used, well cleaned, degreased and dried. Over the years it gains a warm honey tone.'), t('Прегряването при шлифоване мирише лошо и напуква повърхността. Работи се бавно, с остър абразив и маска.', 'Overheating during grinding smells bad and cracks the surface. Work slowly, with sharp abrasive and a mask.')],
+    [t('Римските ножари стругували кост в серии.', 'Roman cutlers turned bone handles in series.')], { rel: ['antler', 'natural-composites'], knives: ['roman', 'skinner', 'machaira'], refs: [] }),
+  h('antler', 'materials/antler', 'fact', t('Рог от елен', 'Antler'),
+    t('Най-бързо растящата кост в природата и готова дръжка по форма.', 'The fastest-growing bone in nature, and a handle already shaped.'),
+    [t('Плътната външна част е здрава, а вътрешността е пореста и често се усилва с тънка смола.', 'The dense outer layer is strong, while the inside is porous and is often reinforced with thin resin.'), t('Опадалите рога са устойчив източник. В някои държави събирането е ограничено, затова провери местните правила.', 'Shed antler is a sustainable source. Collecting is restricted in some countries, so check local rules.')],
+    [t('Рогът на елена е кост, а на бивола е кератин: различни материали с едно име на български.', 'Deer antler is bone while buffalo horn is keratin: two materials that share one word in Bulgarian.')], { rel: ['bone', 'natural-composites'], knives: ['hunting', 'leuku'], refs: [] }),
+  h('natural-composites', 'materials/horn', 'typical', t('Природни композити', 'Natural composites'),
+    t('Рог, корк, брезова кора, кожа: природата е измислила слоевете преди нас.', 'Horn, cork, birch bark, leather: nature invented layers before we did.'),
+    [t('Кератинът на биволския рог се омекотява с топлина и се изправя под натиск. Наредените шайби от кора или кожа дават лека, топла и нехлъзгава дръжка.', 'The keratin of buffalo horn softens with heat and can be flattened under pressure. Stacked washers of bark or leather give a light, warm, non-slip handle.'), t('Тези материали искат грижа: сухият въздух напуква рога, влагата подува кожата.', 'These materials need care: dry air cracks horn, damp swells leather.')],
+    [t('Дръжките от брезова кора не замръзват за ръката и на силен студ.', 'Birch-bark handles do not freeze to the hand even in severe cold.')], { rel: ['bone', 'balkan-traditions'], knives: ['karakulak', 'kiridashi'], refs: ['dechov'] }),
+  h('synthetic-materials', 'images/ch12', 'typical', t('Синтетични материали', 'Synthetic materials'),
+    t('Полимерите не са враг на занаята. Лошият избор е.', 'Polymers are no enemy of the craft. A poor choice is.'),
+    [t('Акрил, POM и термопластични еластомери доминират серийните ножове. Те са хигиенични, предвидими и евтини за формоване.', 'Acrylic, POM and thermoplastic elastomers dominate production knives. They are hygienic, predictable and cheap to mould.'), t('В авторските ножове синтетиката често се комбинира с дърво, за да съчетае стабилност с характер.', 'In custom knives synthetics are often combined with wood to unite stability and character.')],
+    [t('Епоксидните лепила омекват при загряване: така се разглобяват стари дръжки.', 'Epoxy softens when heated, which is how old handles are taken apart.')], { rel: ['micarta', 'g10', 'stabilized-wood'], knives: ['carbonedc', 'outdoor'], refs: [] })
+]
