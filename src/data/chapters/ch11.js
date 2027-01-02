@@ -26,7 +26,7 @@ export default {
       next: 'echo'
     },
     echo: {
-      type: 'story', title: t('От бележника на Неда, 1936', 'From Neda’s notes, 1936'), echo: true,
+      type: 'story', title: t('От бележника на Неда, 1936', 'From Neda’s notes, 1936'), echo: true, kicker: t('Спомен', 'A memory'),
       text: [
         t('Директорът ме разведе сам. Пресата удря веднъж и ножът е готов, шейсет в минута. Хубави ножове, няма да лъжа. Равни. Стоманата им не ръждясва, идва от Шефилд или от Золинген, с хром.',
           'The director showed me round himself. The press strikes once and the knife is done, sixty a minute. Good knives, I won’t lie. Even. Their steel does not rust; it comes from Sheffield or Solingen, with chromium in it.'),

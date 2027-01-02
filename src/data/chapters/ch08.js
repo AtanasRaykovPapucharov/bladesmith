@@ -16,7 +16,7 @@ export default {
       ],
       find: ['waterstone'],
       choices: [
-        { t: t('Молиш я да ти прочете една от приказките на глас.', 'Ask her to read one of the tales aloud.'), to: 'aloud', v: { eye: 1 } },
+        { t: t('Четеш ѝ на глас една от приказките.', 'Read her one of the tales aloud.'), to: 'aloud', v: { eye: 1 } },
         { t: t('Молиш я да те научи да точиш.', 'Ask her to teach you to sharpen.'), to: 'stone', v: { hand: 2 } }
       ]
     },
@@ -82,7 +82,7 @@ export default {
       type: 'end', title: t('Вдлъбнатината', 'The hollow'),
       text: [t('Хана връща камъка в чекмеджето и прокарва палец по вдлъбнатината. „Това е работа на два чифта ръце“, казва тя. „Едните натискат отдясно, другите отляво. Точили са заедно. Единият е учил другия.“',
         'Hana returns the stone to the drawer and runs her thumb along the hollow. “This is the work of two pairs of hands,” she says. “One presses from the right, the other from the left. They sharpened together. One was teaching the other.”')],
-      variants: [{ flag: 'sawBlindness', text: t('Вече знаеш кой кого. И че не той е водел нейните ръце. Тя е водела неговите очи.', 'You know now who taught whom. And that it was not only he who guided her hands. She was lending him her eyes.') }]
+      variants: [{ flag: 'sawBlindness', text: t('Вече знаеш кой кого. И че уроците са вървели в двете посоки: той ѝ е давал слуха си, тя му е давала очите си.', 'You know now who taught whom. And that the lessons ran both ways: he lent her his ears, and she lent him her eyes.') }]
     }
   }
 }

@@ -25,4 +25,4 @@ const val = ref(p.config.start); const sent = ref(false)
 const arc = (x, y, r, a, b) => { const q = (d) => [x + r * Math.cos(d * Math.PI / 180), y + r * Math.sin(d * Math.PI / 180)]; const [s, e] = [q(a), q(b)]; return `M${s} A${r} ${r} 0 ${Math.abs(b - a) > 180 ? 1 : 0} 1 ${e}` }
 function check () { const d = val.value - p.config.target; sent.value = true; emit('result', { ok: Math.abs(d) <= p.config.tol, text: t(d < 0 ? 'challenge.angleLow' : 'challenge.angleHigh') }) }
 </script>
-<style scoped>svg { width: 100%; max-width: 560px; display: block; margin-bottom: 14px; overflow: hidden; } .big { font: 480 40px var(--serif); fill: var(--ink); } label { display: block; max-width: 560px; color: var(--mute); font-size: .92rem; margin-bottom: 18px; } input { width: 100%; height: 36px; accent-color: var(--brass); }</style>
+<style scoped>svg { width: 100%; max-width: 560px; display: block; margin-bottom: 14px; overflow: hidden; } .big { font: 480 40px var(--serif); fill: var(--ink); } label { display: block; max-width: 560px; color: var(--mute); font-size: .92rem; margin-bottom: 18px; }</style>

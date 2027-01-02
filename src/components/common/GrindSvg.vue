@@ -1,5 +1,5 @@
 <template>
-  <svg :viewBox="`0 0 ${w} ${h}`" class="gr" role="img" :aria-label="label">
+  <svg :viewBox="`0 0 ${w} ${h}`" class="gr" :role="label ? 'img' : undefined" :aria-label="label || undefined" :aria-hidden="label ? undefined : true">
     <defs><pattern :id="pid" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--steel)" stroke-width="1.1" opacity=".55" /></pattern></defs>
     <line :x1="w / 2" y1="2" :x2="w / 2" :y2="h - 2" stroke="var(--brass-deep)" stroke-dasharray="10 3 2 3" stroke-width=".7" />
     <path :d="d" :fill="`url(#${pid})`" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round" />

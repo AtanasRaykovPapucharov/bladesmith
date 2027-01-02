@@ -38,13 +38,13 @@ export const endings = {
     ]
   }
 }
-/** Closing lines that depend on earlier choices. */
+/** Closing lines that depend on earlier choices: `also` and `not` test further flags, `notEnding` skips one ending. */
 export const epilogueNotes = [
-  { flag: 'boughtBack', text: t('Третото чекмедже си е на мястото. Малко е по-скъпо от другите и малко по-обичано.', 'The third drawer is back in its place. A little more expensive than the others, and a little more loved.') },
-  { flag: 'soldDrawer', not: 'boughtBack', text: t('Третото място в шкафа остава празно. Понякога слагаш там ключовете си, за да не зее.', 'The third place in the cabinet stays empty. Sometimes you leave your keys there, so that it does not gape.') },
-  { flag: 'reported', text: t('Извитият нож от могилата е в съседната зала, с карта на мястото и стрелка, сочеща изток.', 'The curved knife from the mound is in the next room, with a map of the site and an arrow pointing east.') },
+  { flag: 'boughtBack', notEnding: 'legend', text: t('Третото чекмедже си е на мястото. Малко е по-скъпо от другите и малко по-обичано.', 'The third drawer is back in its place. A little more expensive than the others, and a little more loved.') },
+  { flag: 'soldDrawer', not: 'boughtBack', notEnding: 'legend', text: t('Третото място в шкафа остава празно. Понякога слагаш там ключовете си, за да не зее.', 'The third place in the cabinet stays empty. Sometimes you leave your keys there, so that it does not gape.') },
+  { flag: 'reported', text: t('Извитият нож от могилата вече е в музея, с карта на мястото и стрелка, сочеща изток.', 'The curved knife from the mound is in the museum now, with a map of the site and an arrow pointing east.') },
   { flag: 'stayedSilent', text: t('Дупката край реката още е там. Минаваш оттам по-рядко, отколкото би могъл човек.', 'The hole by the river is still there. You pass that way less often than one might.') },
-  { flag: 'traded', text: t('Стефан издаде книга за ятаганите. На страница 113 за пръв път пише „тя“.', 'Stefan published a book on yatagans. On page 113, for the first time, it says “she”.') },
+  { flag: 'traded', also: 'toldStefan', text: t('Стефан издаде книга за ятаганите. На страница 113 за пръв път пише „тя“.', 'Stefan published a book on yatagans. On page 113, for the first time, it says “she”.') },
   { flag: 'nedaKept', text: t('Пропускът за завода виси в рамка над тезгяха. За всеки случай.', 'The works pass hangs framed above the bench. Just in case.') },
   { flag: 'nedaRefused', text: t('Фабриката затвори през деветдесетте. Ножовете на Неда още режат.', 'The factory closed in the nineties. Neda’s knives still cut.') }
 ]

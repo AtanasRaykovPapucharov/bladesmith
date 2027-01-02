@@ -9,8 +9,8 @@ export default {
     offer: {
       type: 'story', title: t('Ятаганът на Стефан', 'Stefan’s yatagan'),
       text: [
-        t('Стефан Дамянов вади от калъф ятаган с костена дръжка и широки „уши“. Гравюрата върви по острието като почерк. До гърба, съвсем малки, три искри над наковалня. А до тях година: 1913.',
-          'Stefan Damyanov draws from its case a yatagan with a bone handle and broad “ears”. Engraving runs along the blade like handwriting. By the spine, very small: three sparks above an anvil. And beside them a year: 1913.'),
+        t('Стефан Дамянов вади от калъф ятаган с костена дръжка и широки „уши“. Гравюрата върви по острието като почерк. До гърба, съвсем малки, три искри над наковалня. А до тях година: 1913. Късна работа, по поръчка, когато вече никой не носи ятаган на пояса.',
+          'Stefan Damyanov draws from its case a yatagan with a bone handle and broad “ears”. Engraving runs along the blade like handwriting. By the spine, very small: three sparks above an anvil. And beside them a year: 1913. A late piece, made to order, when nobody wore a yatagan at the belt any more.'),
         t('„Две години след като майсторът изчезнал“, казва Стефан. „Затова ми трябва целият шкаф. Изчезнал майстор, който продължава да кове. Знаете ли колко струва такава история?“',
           '“Two years after the master vanished,” says Stefan. “That is why I need the whole cabinet. A vanished master who keeps on forging. Do you know what a story like that is worth?”')
       ],

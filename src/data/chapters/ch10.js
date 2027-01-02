@@ -9,8 +9,8 @@ export default {
     tenth: {
       type: 'story', title: t('Каракулакът', 'The karakulak'),
       text: [
-        t('Баба Рада носи погача и малка отвертка. „Неда беше леля на майка ми“, казва тя и сяда. „Обеща ме да мълча, докато някой не попита кой, а не колко.“',
-          'Rada brings a round loaf and a small screwdriver. “Neda was my mother’s aunt,” she says, and sits down. “She made me promise to keep quiet until somebody asked who, not how much.”'),
+        t('Баба Рада носи погача и малка отвертка. „Неда беше леля на майка ми“, казва тя и сяда. „Майка ми ме закле да мълча, докато някой не попита кой, а не колко.“',
+          'Rada brings a round loaf and a small screwdriver. “Neda was my mother’s aunt,” she says, and sits down. “My mother made me swear to keep quiet until somebody asked who, not how much.”'),
         t('В десетото чекмедже лежи каракулак от черен биволски рог. Три нита. Двата са железни, единият е месингов и е от друга ръка. „Този се вади“, казва Рада. „Правен е да се вади.“',
           'In the tenth drawer lies a karakulak with scales of black buffalo horn. Three rivets. Two are iron, one is brass and by another hand. “That one comes out,” says Rada. “It was made to come out.”')
       ],
@@ -38,8 +38,8 @@ export default {
     echo: {
       type: 'story', echo: true, title: t('Последната приказка, с друг глас', 'The last tale, in another voice'),
       text: [
-        t('Тази я пиша аз, Неда. Днес е май и липата е жълта, и небето е толкова синьо, че не мога да не го кажа. Стоманата в огъня беше като узряла кайсия. Казах му го. „Каква е кайсията?“, попита той. „Топла“, казах. „Тогава удряй“, рече.',
-          'This one I write myself, Neda. Today is May and the lime tree is yellow, and the sky is so blue that I cannot help saying it. The steel in the fire was like a ripe apricot. I told him so. “What is the apricot?” he asked. “Warm,” I said. “Then strike,” he said.'),
+        t('Тази я пиша аз, Неда. Днес е юни и липата е жълта, и небето е толкова синьо, че не мога да не го кажа. Стоманата в огъня беше като узряла кайсия. Казах му го. „Каква е кайсията?“, попита той. „Топла“, казах. „Тогава удряй“, рече.',
+          'This one I write myself, Neda. Today is June and the lime tree is yellow, and the sky is so blue that I cannot help saying it. The steel in the fire was like a ripe apricot. I told him so. “What is the apricot?” he asked. “Warm,” I said. “Then strike,” he said.'),
         t('Габровци правят сто и петдесет вида ножове и всеки има име. Баювски, солунски, сойка, арменче. Аз измислих един и не му дадох име. Ако някой го познае по ръката, името ще си дойде само.',
           'The people of Gabrovo make a hundred and fifty kinds of knives, and each has a name. Bayuvski, Salonica, soyka, armenche. I made one up and gave it no name. If someone knows it by the hand, the name will come by itself.')
       ],

@@ -4,12 +4,12 @@
     <TabBar v-model="tab" :tabs="[{ id: 'identify', label: t('cmp.identify') }, { id: 'compare', label: `${t('cmp.compare')} (${store.compare.length})` }]" />
     <div v-if="tab === 'identify'" class="id">
       <div><p class="mute">{{ t('cmp.identifyHint') }}</p><FilterSelect v-for="x in traits" :key="x.key" v-model="pick[x.key]" :label="t('cat.' + x.label)" :options="voc(vocab[x.key])" class="q-mb-md" /><div v-if="profiles[pick.profile]" class="pv"><svg viewBox="-4 -4 300 100"><path :d="profiles[pick.profile].d" /></svg></div><button v-if="chosen.length" class="btn btn-s" @click="clear">{{ t('common.clear') }}</button></div>
-      <div><EmptyState v-if="!chosen.length" :text="t('cmp.start')" /><ul v-else class="list-rule"><li v-for="h in hits" :key="h.k.id"><router-link :to="'/catalogue/' + h.k.id" class="ht"><img :src="image(h.k.img)" alt=""><span><b>{{ l(h.k.name) }}</b><small>{{ l(h.k.origin) }}, {{ l(h.k.period) }}</small><small class="brass">{{ t('cmp.match', { n: h.n, m: chosen.length }) }}</small></span><ProgressLine :value="h.n / chosen.length * 100" :label="t('cmp.match', { n: h.n, m: chosen.length })" /></router-link></li></ul></div>
+      <div><EmptyState v-if="!chosen.length" :text="t('cmp.start')" /><ul v-else class="list-rule"><li v-for="h in hits" :key="h.k.id"><router-link :to="'/catalogue/' + h.k.id" class="ht"><img v-bind="pic(h.k.img, '240px')" alt=""><span><b>{{ l(h.k.name) }}</b><small>{{ l(h.k.origin) }}, {{ l(h.k.period) }}</small><small class="brass">{{ t('cmp.match', { n: h.n, m: chosen.length }) }}</small></span><ProgressLine :value="h.n / chosen.length * 100" :label="t('cmp.match', { n: h.n, m: chosen.length })" /></router-link></li></ul></div>
     </div>
     <div v-else>
       <div class="rowx q-mb-lg"><FilterSelect v-if="store.compare.length < 3" :model-value="''" :label="t('cmp.add')" all-label="…" :options="addable" style="max-width: 320px" @update:model-value="v => v && store.toggleCompare(v)" /></div>
       <EmptyState v-if="!items.length" :text="t('cmp.empty')"><router-link class="btn" to="/catalogue">{{ t('cat.title') }}</router-link></EmptyState>
-      <template v-else><div class="scroll-x"><table class="ct" :style="{ minWidth: 150 + items.length * 210 + 'px' }"><thead><tr><th /><th v-for="k in items" :key="k.id"><img :src="image(k.img)" :alt="l(k.name)"><router-link :to="'/catalogue/' + k.id">{{ l(k.name) }}</router-link><button class="iconbtn" :aria-label="t('cat.uncmp')" @click="store.toggleCompare(k.id)"><q-icon :name="icons.close" /></button></th></tr></thead><tbody>
+      <template v-else><div class="scroll-x"><table class="ct" :style="{ minWidth: 150 + items.length * 210 + 'px' }"><thead><tr><td /><th v-for="k in items" scope="col" :key="k.id"><img v-bind="pic(k.img, '240px')" alt=""><router-link :to="'/catalogue/' + k.id">{{ l(k.name) }}</router-link><button class="iconbtn" :aria-label="t('cat.uncmp')" @click="store.toggleCompare(k.id)"><q-icon :name="icons.close" /></button></th></tr></thead><tbody>
         <tr><th>{{ t('cat.profile') }}</th><td v-for="k in items" :key="k.id"><svg viewBox="-4 -4 300 100"><path :d="profiles[k.profile].d" /></svg>{{ l(vocab.profile[k.profile]) }}</td></tr>
         <tr><th>{{ t('cat.grind') }}</th><td v-for="k in items" :key="k.id"><GrindSvg v-if="k.grind !== 'knapped'" :grind="k.grind" :thickness="k.spine[1]" :xk="2.2" style="max-width: 84px" />{{ l(vocab.grind[k.grind]) }}</td></tr>
         <tr v-for="r in rows" :key="r[0]" :class="{ diff: differs(r[1]) }"><th>{{ t('cat.' + r[0]) }}</th><td v-for="k in items" :key="k.id">{{ r[1](k) }}</td></tr></tbody></table></div>
@@ -22,7 +22,7 @@
 import { computed, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { icons } from '@/icons'
-import { image } from '@/utils/images'
+import { pic } from '@/utils/images'
 import { useContent } from '@/composables/useContent'
 import { useKnivesStore } from '@/stores/knives'
 import { vocab } from '@/data/knives'

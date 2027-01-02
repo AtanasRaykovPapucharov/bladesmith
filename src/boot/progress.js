@@ -1,30 +1,23 @@
 import { defineBoot } from '#q-app'
-import { watch } from 'vue'
 import { Notify } from 'quasar'
-import { i18n } from './i18n'
-import { icons } from '@/icons'
-import { useAchievementStore } from '@/stores/achievement'
-import { useBookStore } from '@/stores/book'
-import { useAcademyStore } from '@/stores/academy'
-import { useQuizStore } from '@/stores/quiz'
-import { useCollectionStore } from '@/stores/collection'
-import { useJournalStore } from '@/stores/journal'
-import { useUserStore } from '@/stores/user'
-import { useKnivesStore } from '@/stores/knives'
+import { flushStorage } from '@/utils/storage'
+import { i18n } from '@/i18n'
+import { whenIdle } from '@/utils/idle'
 
-/** Re-evaluates achievements whenever any progress store changes. */
 export default defineBoot(() => {
-  const ach = useAchievementStore()
-  const stores = [useBookStore(), useAcademyStore(), useQuizStore(), useCollectionStore(), useJournalStore(), useUserStore(), useKnivesStore()]
-  let timer
-  const check = () => {
-    clearTimeout(timer)
-    timer = setTimeout(() => {
-      ach.evaluate().forEach(a => Notify.create({
-        icon: icons.medal, color: 'dark', message: a.name[i18n.global.locale.value], caption: i18n.global.t('achievements.unlocked', { xp: a.xp }), timeout: 4500
-      }))
-    }, 250)
-  }
-  stores.forEach(s => watch(() => s.$state, check, { deep: true }))
-  check()
+  // Achievements need data from every module. Start them when the browser has nothing better to do.
+  whenIdle().then(() => import('@/services/progress')).then(m => m.startProgress()).catch(() => {})
+
+  // After a new deployment an open tab may ask for files that no longer exist: reload it once.
+  window.addEventListener('vite:preloadError', (e) => {
+    const last = Number(sessionStorage.getItem('bladesmith:reloaded') || 0)
+    if (Date.now() - last < 60000) return
+    e.preventDefault(); sessionStorage.setItem('bladesmith:reloaded', Date.now()); flushStorage(); window.location.reload()
+  })
+
+  let told = false
+  window.addEventListener('bladesmith:storage-full', () => {
+    if (told) return
+    told = true; Notify.create({ message: i18n.global.t('common.storageFull'), timeout: 9000 })
+  })
 })

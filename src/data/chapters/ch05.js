@@ -44,8 +44,8 @@ export default {
       text: [
         t('В залата с тракийските оръжия има извити ножове с плитки жлебове, дълги ромфеи с тесни остриета и надпис, в който думата „вероятно“ се среща четири пъти. Харесва ти. Четири пъти някой е бил честен.',
           'The Thracian gallery has curved knives with shallow grooves, long narrow-bladed rhomphaias, and a label in which the word “probably” appears four times. You like that. Four times, someone was honest.'),
-        t('„Ромфеята в България се брои на пръсти“, казва Ирина. „Всяка нова находка променя картата. А каракулакът на овчарите? Всички искат да е внук на махайрата. Приликата е истинска. Родословието не е доказано.“',
-          '“You can almost count the rhomphaias found in Bulgaria on your fingers,” says Irina. “Every new one changes the map. And the shepherd’s karakulak? Everyone wants it to be the machaira’s grandson. The resemblance is real. The family tree is unproven.”')
+        t('„Ромфеята е рядка находка“, казва Ирина. „Всяка нова находка променя картата. А каракулакът на овчарите? Всички искат да е внук на махайрата. Приликата е истинска. Родословието не е доказано.“',
+          '“The rhomphaia is a rare find,” says Irina. “Every new one changes the map. And the shepherd’s karakulak? Everyone wants it to be the machaira’s grandson. The resemblance is real. The family tree is unproven.”')
       ],
       info: { kind: 'legend', title: t('От махайрата до каракулака', 'From machaira to karakulak'), text: t('Популярна е представата, че балканските овчарски ножове пряко наследяват тракийската махайра. Формите си приличат, но между тях има повече от хилядолетие без непрекъсната верига от находки.', 'It is popularly held that Balkan shepherd knives descend directly from the Thracian machaira. The shapes are alike, but over a thousand years separate them without an unbroken chain of finds.') },
       find: ['curve'],

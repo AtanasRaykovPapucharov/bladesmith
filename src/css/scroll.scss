@@ -1,0 +1,44 @@
+/* Scrollbars, sliders and edge fades. One look for the page, drawer, dialogs, menus, tables and text areas.
+   The page scrollbar belongs to <html>, so these tokens live there and not on <body>. */
+:root { --rail: #100e0c; --rail-edge: #2a241f; --thumb: #7a5c2e; --thumb-2: #5d4522; --thumb-on: #cfa156; --bar: 12px; }
+:root:has(> body.body--light) { --rail: #dcdad3; --rail-edge: #c6c1b4; --thumb: #a58a5a; --thumb-2: #8b7044; --thumb-on: #7f5614; }
+
+/* Chrome, Edge, Safari, Opera: a brass bar lying in a groove */
+::-webkit-scrollbar { width: var(--bar); height: var(--bar); }
+::-webkit-scrollbar-track { background: var(--rail); box-shadow: inset 1px 1px 0 var(--rail-edge); }
+::-webkit-scrollbar-thumb { border: 3px solid transparent; background: linear-gradient(135deg, var(--thumb), var(--thumb-2)) padding-box; min-height: 48px; min-width: 48px; }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--thumb-on) padding-box; }
+::-webkit-scrollbar-corner { background: var(--rail); }
+::-webkit-scrollbar-button { display: none; }
+textarea::-webkit-resizer { background: linear-gradient(135deg, transparent 50%, var(--thumb) 50%, var(--thumb) 60%, transparent 60%, transparent 72%, var(--thumb) 72%, var(--thumb) 82%, transparent 82%); }
+/* Firefox. Setting these in Chrome would switch the styling above off. */
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: var(--thumb) var(--rail); } }
+
+/* slimmer inside panels and on touch screens */
+.q-drawer, .q-dialog, .q-menu, .scroll-x, textarea { --bar: 10px; }
+@media (pointer: coarse) { :root, .q-drawer, .q-dialog, .q-menu, .scroll-x, textarea { --bar: 7px; } ::-webkit-scrollbar-thumb { border-width: 2px; } }
+.q-dialog .q-card, .q-menu, .q-drawer__content { overscroll-behavior: contain; }
+
+/* Sideways scrolling: content fades out at an edge only while there is more behind it. */
+.scroll-x { overflow: auto hidden; overscroll-behavior-x: contain; }
+@property --fade-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes edge-fade { 0% { --fade-l: 0px; --fade-r: 44px; } 12% { --fade-l: 44px; } 88% { --fade-r: 44px; } 100% { --fade-l: 44px; --fade-r: 0px; } }
+@supports (animation-timeline: scroll(self inline)) {
+  .scroll-x {
+    mask: linear-gradient(#000 0 0) 0 100% / 100% var(--bar) no-repeat, linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+    animation: edge-fade linear both; animation-timeline: scroll(self inline);
+  }
+}
+
+/* Sliders: a steel rule with a brass rider */
+input[type='range'] { appearance: none; width: 100%; height: 36px; margin: 0; background: none; cursor: pointer; }
+input[type='range']:disabled { opacity: .5; cursor: not-allowed; }
+@mixin rail { box-sizing: border-box; height: 12px; border: 1px solid var(--line); background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10%) 0 100% / 100% 5px no-repeat, var(--sunk); }
+@mixin rider { box-sizing: border-box; width: 16px; height: 28px; border: 1px solid var(--brass-deep); border-radius: 2px; background: linear-gradient(90deg, transparent 6px, rgba(0, 0, 0, .45) 6px 8px, transparent 8px), var(--brass); box-shadow: 0 2px 5px rgba(0, 0, 0, .4); transition: background-color .18s; }
+input[type='range']::-webkit-slider-runnable-track { @include rail; }
+input[type='range']::-webkit-slider-thumb { appearance: none; margin-top: -9px; @include rider; }
+input[type='range']::-moz-range-track { @include rail; }
+input[type='range']::-moz-range-thumb { @include rider; }
+input[type='range']:not(:disabled):hover::-webkit-slider-thumb { background-color: var(--ink); }
+input[type='range']:not(:disabled):hover::-moz-range-thumb { background-color: var(--ink); }

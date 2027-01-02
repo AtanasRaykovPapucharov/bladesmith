@@ -3,7 +3,7 @@
     <template v-if="stage === 'pick'">
       <PageHead :title="t('quiz.title')" :lede="t('quiz.lede')" />
       <div class="rowx between bar"><div><p class="mute small q-mb-xs">{{ t('quiz.difficulty') }}</p><div class="chips"><button v-for="n in 3" :key="n" class="chip" :aria-pressed="level === n" @click="level = n">{{ t('quiz.l' + n) }}</button></div></div><dl class="st"><div><dt>{{ t('quiz.played') }}</dt><dd class="num">{{ store.played }}</dd></div><div><dt>{{ t('quiz.accuracy') }}</dt><dd class="num">{{ store.accuracy }} %</dd></div><div><dt>{{ t('quiz.bestStreak') }}</dt><dd class="num">{{ store.bestStreak }}</dd></div></dl></div>
-      <div class="qc"><button v-for="c in cats" :key="c.id" class="plain" :class="{ mix: c.id === 'mixed' }" @click="start(c.id)"><img :src="image(c.img)" alt=""><span><b>{{ l(c.name) }}</b><small>{{ store.bestFor(c.id + '-' + level) ? t('quiz.best', { n: store.bestFor(c.id + '-' + level) }) : t('quiz.noBest') }}</small></span></button></div>
+      <div class="qc"><button v-for="c in cats" :key="c.id" class="plain" :class="{ mix: c.id === 'mixed' }" @click="start(c.id)"><img v-bind="pic(c.img)" alt=""><span><b>{{ l(c.name) }}</b><small>{{ store.bestFor(c.id + '-' + level) ? t('quiz.best', { n: store.bestFor(c.id + '-' + level) }) : t('quiz.noBest') }}</small></span></button></div>
       <p class="caption">{{ t('quiz.scoring') }}</p>
     </template>
     <div v-else-if="stage === 'play'" class="pl"><div class="rowx between"><span class="mute">{{ t('quiz.question', { a: at + 1, b: round.length }) }}</span><span class="num">{{ t('quiz.points', { n: points }, points) }}<template v-if="run > 1">, {{ t('quiz.streak', { n: run }).toLowerCase() }}</template></span><button class="btn btn-s" @click="stage = 'pick'">{{ t('quiz.quit') }}</button></div><ProgressLine :value="(at + (done ? 1 : 0)) / round.length * 100" :label="t('quiz.question', { a: at + 1, b: round.length })" class="q-my-lg" />
@@ -17,7 +17,7 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue'
 import { icons } from '@/icons'
-import { image } from '@/utils/images'
+import { image, pic } from '@/utils/images'
 import { useContent } from '@/composables/useContent'
 import { useQuizStore } from '@/stores/quiz'
 import { buildRound, quizCategories } from '@/data/quizzes'

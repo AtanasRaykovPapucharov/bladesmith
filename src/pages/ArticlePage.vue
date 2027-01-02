@@ -2,20 +2,20 @@
   <q-page v-if="a" class="wrap page-pad">
     <PageHead :title="l(a.title)" back="/encyclopedia" :back-label="t('enc.title')"><div class="q-mt-md"><KindTag :kind="a.kind" /></div></PageHead>
     <div class="split">
-      <div class="body"><p class="intro">{{ l(a.intro) }}</p><p v-for="(p, i) in a.body" :key="i">{{ l(p) }}</p>
-        <div class="fx"><h4>{{ t('enc.facts') }}</h4><p v-for="(f, i) in a.facts" :key="i">{{ l(f) }}</p></div>
+      <div class="body"><p class="intro">{{ l(a.intro) }}</p><p v-for="(par, n) in a.body" :key="n">{{ l(par) }}</p>
+        <div class="fx"><h4>{{ t('enc.facts') }}</h4><p v-for="(f, n) in a.facts" :key="n">{{ l(f) }}</p></div>
         <template v-if="a.diagram"><HeatCurve v-if="a.diagram === 'heat'" /><HrcScale v-else-if="a.diagram === 'hrc'" /><div v-else-if="a.diagram === 'grinds' || a.diagram === 'edge'" class="gr"><figure v-for="g in grinds" :key="g"><GrindSvg :grind="g" :label="l(grindInfo[g].name)" /><figcaption class="caption">{{ l(grindInfo[g].name) }}</figcaption></figure></div>
-          <div v-else-if="a.diagram === 'profiles'" class="pf"><figure v-for="(p, id) in profiles" :key="id"><svg viewBox="-4 -4 300 100"><path :d="p.d" /></svg><figcaption class="caption">{{ l(vocab.profile[id]) }}</figcaption></figure></div>
+          <div v-else-if="a.diagram === 'profiles'" class="pf"><figure v-for="(shape, name) in profiles" :key="name"><svg viewBox="-4 -4 300 100"><path :d="shape.d" /></svg><figcaption class="caption">{{ l(vocab.profile[name]) }}</figcaption></figure></div>
           <div v-else class="pf"><figure v-for="x in tangs" :key="x.id"><svg viewBox="0 0 194 96"><path :d="handles.scales" class="o" /><path :d="x.d" /></svg><figcaption class="caption">{{ l(x.name) }}</figcaption></figure></div></template>
       </div>
       <aside><Pic :src="a.img" :alt="l(a.title)" />
         <div v-for="r in rel" :key="r.key" class="rl"><h4>{{ t(r.key) }}</h4><router-link v-for="x in r.items" :key="x.id" :to="'/encyclopedia/' + x.id">{{ l(x.title) }}</router-link></div>
-        <div class="rl rf"><h4>{{ t('enc.refs') }}</h4><template v-for="id in a.refs" :key="id"><a v-if="references[id].url" :href="references[id].url" target="_blank" rel="noopener">{{ references[id].name }}</a><span v-else>{{ references[id].name }}</span></template><span v-if="!a.refs.length" class="mute">{{ t('enc.noRefs') }}</span></div></aside>
+        <div class="rl rf"><h4>{{ t('enc.refs') }}</h4><template v-for="ref in a.refs" :key="ref"><a v-if="references[ref].url" :href="references[ref].url" target="_blank" rel="noopener">{{ references[ref].name }}</a><span v-else>{{ references[ref].name }}</span></template><span v-if="!a.refs.length" class="mute">{{ t('enc.noRefs') }}</span></div></aside>
     </div>
     <section v-if="knives.length" class="section"><div class="sec-head"><h2>{{ t('enc.relKnives') }}</h2></div><div class="grid g4"><KnifeTile v-for="k in knives" :key="k.id" :knife="k" /></div></section>
     <nav class="pn"><router-link v-if="prev" :to="'/encyclopedia/' + prev.id"><small>{{ t('common.prev') }}</small>{{ l(prev.title) }}</router-link><router-link v-if="next" :to="'/encyclopedia/' + next.id" class="nx"><small>{{ t('common.next') }}</small>{{ l(next.title) }}</router-link></nav>
   </q-page>
-  <q-page v-else class="wrap page-pad"><EmptyState :text="t('enc.notFound')"><router-link class="btn" to="/encyclopedia">{{ t('enc.title') }}</router-link></EmptyState></q-page>
+  <q-page v-else class="wrap page-pad"><EmptyState page :text="t('enc.notFound')"><router-link class="btn" to="/encyclopedia">{{ t('enc.title') }}</router-link></EmptyState></q-page>
 </template>
 <script setup>
 import { computed } from 'vue'

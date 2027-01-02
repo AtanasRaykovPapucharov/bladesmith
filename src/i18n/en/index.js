@@ -13,7 +13,6 @@ export default {
     home: 'The Workshop',
     book: 'The Book',
     read: 'Read',
-    gBook: 'The adventure',
     gKnow: 'Knowledge',
     gKnives: 'Knives',
     gCulture: 'Culture',
@@ -37,8 +36,7 @@ export default {
     journal: 'Journal and projects',
     profile: 'Profile',
     sources: 'Sources',
-    menu: 'Menu',
-    more: 'More'
+    menu: 'Menu'
   },
   common: {
     search: 'Search',
@@ -55,7 +53,6 @@ export default {
     prev: 'Previous',
     all: 'All',
     clear: 'Clear filters',
-    open: 'Open',
     of: '{a} of {b}',
     seeAll: 'See all',
     language: 'Language',
@@ -64,16 +61,13 @@ export default {
     toLight: 'Switch to light theme',
     toEn: 'Switch to English',
     toBg: 'Switch to Bulgarian',
-    optional: 'optional',
     sample: 'Sample',
     none: 'Not recorded',
     results: '{n} result | {n} results',
     render: 'Artistic 3D reconstruction, not a photograph',
     schematic: 'Schematic illustration',
     sort: 'Sort by',
-    yes: 'Yes',
     no: 'No',
-    locked: 'Locked',
     loading: 'Loading',
     mm: 'mm',
     g: 'g',
@@ -218,6 +212,7 @@ export default {
     category: 'Category',
     status: 'Entry type',
     region: 'Region',
+    sortDefault: 'Default',
     sortName: 'Name',
     sortBlade: 'Blade length',
     favOnly: 'Favourites only',
@@ -260,8 +255,7 @@ export default {
     scale: 'Blades to a common scale',
     scaleNote: 'Each band shows the typical range of blade length.',
     add: 'Add a knife',
-    empty: 'Choose knives from the catalogue to compare them.',
-    traits: 'Traits'
+    empty: 'Choose knives from the catalogue to compare them.'
   },
   lab: {
     title: 'Steel Lab',
@@ -276,7 +270,7 @@ export default {
     hrc: 'Working hardness, HRC',
     noRating: 'no published rating',
     published: 'Published ratings',
-    publishedText: 'A 0–10 scale by metallurgist Larrin Thomas (Knife Steel Nerds), as reproduced by Knife Informer. They describe steel under good heat treatment.',
+    publishedText: 'A 0–10 scale by metallurgist Larrin Thomas (Knife Steel Nerds), as reproduced by Knife Informer. MagnaCut is shown with the rating of the original Crucible version. They describe steel under good heat treatment.',
     real: 'In a real knife',
     realText: 'Angle, thickness behind the edge, heat treatment, board and habits can outweigh the difference between two grades. Ease of sharpening is an editorial estimate.',
     map: 'The trade-off: toughness versus edge retention',
@@ -346,9 +340,7 @@ export default {
     title: 'Craftsmanship Academy',
     lede: 'Twenty-one lessons in four levels, with exercises and short checks.',
     level: 'Level {n}',
-    done: 'Done',
     lockedLevel: 'Opens after 60 % of the previous level',
-    goal: 'Goal',
     exercise: 'Exercise',
     terms: 'Terms',
     more: 'Read more',
@@ -371,7 +363,6 @@ export default {
     l1: 'Apprentice',
     l2: 'Journeyman',
     l3: 'Master',
-    start: 'Start',
     best: 'Best: {n}',
     noBest: 'No score yet',
     question: 'Question {a} of {b}',
@@ -379,10 +370,8 @@ export default {
     streak: 'Streak: {n}',
     right: 'Correct.',
     wrong: 'Not this one.',
-    rightIs: 'The right answer: {a}',
     next: 'Next question',
     finish: 'See the result',
-    result: 'Result',
     record: 'A new personal best',
     again: 'Once more',
     others: 'Other categories',
@@ -396,6 +385,7 @@ export default {
     comp: 'Composition, wt. %'
   },
   col: {
+    change: 'Change since purchase',
     title: 'My Collection',
     lede: 'A record of your knives: origin, dimensions, value and story.',
     add: 'Add a knife',
@@ -458,7 +448,6 @@ export default {
     specs: 'Technical data',
     money: 'Acquisition',
     noPhoto: 'No photograph',
-    change: 'Change since purchase',
     finishes: {
       satin: 'Satin',
       mirror: 'Mirror',
@@ -484,8 +473,7 @@ export default {
     exit: 'Leave the museum',
     where: 'Where',
     keys: 'Left and right arrows change the exhibit',
-    exhibit: 'Exhibit {a} of {b}',
-    earned: 'From your cabinet'
+    exhibit: 'Exhibit {a} of {b}'
   },
   makers: {
     title: 'Famous bladesmiths',
@@ -615,7 +603,6 @@ export default {
     dark: 'Dark',
     light: 'Light',
     auto: 'Follow system',
-    reading: 'Reading',
     data: 'Data',
     dataText: 'Everything is kept in this browser only. Make a backup before you switch.',
     export: 'Download backup',
@@ -628,7 +615,6 @@ export default {
     collection: 'Collection',
     journal: 'Journal',
     since: 'In the workshop since {d}',
-    saved: 'Saved',
     earned: 'Earned on {d}'
   },
   achievements: {

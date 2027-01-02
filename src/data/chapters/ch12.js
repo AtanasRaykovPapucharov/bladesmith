@@ -26,7 +26,7 @@ export default {
       intro: t('Универсален нож за кухня и планина, който собственикът ще ползва всеки ден и ще точи сам. Избери така, че частите да си помагат.', 'An all-round knife for kitchen and mountain, used daily and sharpened by its owner. Choose so that the parts help each other.'),
       config: {
         slots: [
-          { label: t('Стомана', 'Steel'), options: [[t('CPM MagnaCut, балансирана и неръждаема', 'CPM MagnaCut, balanced and stainless'), 2], [t('80CrV2, жилава, иска грижа', '80CrV2, tough, needs care'), 1], [t('440C при 52 HRC, отвърната прекалено', '440C at 52 HRC, over-tempered'), 0]] },
+          { label: t('Стомана', 'Steel'), options: [[t('CPM MagnaCut, балансирана и неръждаема', 'CPM MagnaCut, balanced and stainless'), 2], [t('80CrV2, жилава, иска грижа', '80CrV2, tough, needs care'), 1], [t('440C, прекалено отвърната до 52 HRC', '440C, over-tempered to 52 HRC'), 0]] },
           { label: t('Шлайф', 'Grind'), options: [[t('Плосък от гърба до ръба', 'Full flat'), 2], [t('Едностранен (chisel)', 'Chisel'), 0], [t('Изпъкнал (convex)', 'Convex'), 1]] },
           { label: t('Дръжка', 'Handle'), options: [[t('Стабилизиран орех, цяла опашка', 'Stabilised walnut, full tang'), 2], [t('Габър, напоен с масло', 'Oiled hornbeam'), 1], [t('Гола стомана', 'Bare steel'), 0]] }
         ], pass: 5
@@ -56,8 +56,8 @@ export default {
     mark: {
       type: 'story', title: t('Един удар', 'One blow'),
       text: [
-        t('Остава клеймото. На тезгяха са старият печат с трите искри, празна хартия и чукът. Вън чакат отговорите на Стефан, на Ирина, на едно семейство, което десетилетия е казвало „той“.',
-          'The mark remains. On the bench lie the old stamp with its three sparks, a blank sheet and the hammer. Outside, answers are awaited by Stefan, by Irina, by a family that said “he” for decades.'),
+        t('Остава клеймото. На тезгяха са старият печат с трите искри, празна хартия и чукът. Отговор чакат Стефан, Ирина и едно семейство, което десетилетия е казвало „той“.',
+          'The mark remains. On the bench lie the old stamp with its three sparks, a blank sheet and the hammer. Stefan, Irina and a family that said “he” for decades are all waiting for an answer.'),
         t('„Втори удар няма“, казва Калоян. Тогава всички млъкват.', '“There is no second blow,” says Kaloyan. Then everyone falls silent.')
       ],
       choices: [

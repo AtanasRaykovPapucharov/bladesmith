@@ -26,7 +26,7 @@ export const tipNames = { centred: t('Централен', 'Centred'), high: t('
 export const tangs = [
   { id: 'full', name: t('Цяла опашка', 'Full tang'), d: 'M190 24 L190 72 C160 78 138 66 104 66 C74 66 54 80 26 80 C10 80 4 62 8 42 C12 26 30 22 60 24 C110 28 150 22 190 24 Z', pins: [[150, 46], [100, 46], [46, 52]], text: t('Стоманата следва целия контур. Най-здрава и най-лесна за проверка с око.', 'Steel follows the whole outline. Strongest, and easiest to inspect by eye.') },
   { id: 'hidden', name: t('Скрита опашка', 'Hidden tang'), d: 'M190 36 L190 60 L70 54 C62 53 62 43 70 42 Z', pins: [], text: t('Тясна опашка, залепена вътре. По-лека, топла за ръката и красива за цели парчета дърво или рог.', 'A narrow tang glued inside. Lighter, warm to the hand and beautiful for whole pieces of wood or antler.') },
-  { id: 'through', name: t('Проходна опашка', 'Through tang'), d: 'M190 38 L190 58 L4 52 L4 44 Z', pins: [], text: t('Минава през цялата дръжка и се занитва или затяга в края с помел.', 'Runs through the whole handle and is peened or tightened at the end with a pommel.') },
+  { id: 'through', name: t('Проходна опашка', 'Through tang'), d: 'M190 38 L190 58 L4 52 L4 44 Z', pins: [], text: t('Минава през цялата дръжка и се занитва или затяга в края с накрайник.', 'Runs through the whole handle and is peened or tightened at the end with a pommel.') },
   { id: 'rat', name: t('„Миша опашка“', 'Rat-tail tang'), d: 'M190 42 L190 54 L40 50 L40 46 Z', pins: [], text: t('Много тънка, често заварена. Издържа леки задачи, но е слабото място на евтините ножове.', 'Very thin, often welded on. Fine for light work, but the weak point of cheap knives.') }
 ]
 export const spineDesigns = [
@@ -34,7 +34,7 @@ export const spineDesigns = [
   { id: 'crowned', name: t('Заоблен', 'Crowned'), d: 'M0 24 Q130 14 260 24', text: t('Удобен за показалеца при кухненски захват.', 'Comfortable for the finger in a pinch grip.') },
   { id: 'swedge', name: t('Фалшив ръб', 'Swedge'), d: 'M0 20 L150 20 L260 30', text: t('Изтънява предната част, без да я заточва.', 'Thins the front without sharpening it.') },
   { id: 'jimping', name: t('Насечки', 'Jimping'), d: 'M0 20 ' + Array.from({ length: 11 }, (_, i) => `L${i * 8 + 4} 25 L${i * 8 + 8} 20`).join(' ') + ' L260 20', text: t('Къси нарези за палеца.', 'Short notches for the thumb.') },
-  { id: 'filework', name: t('Орнамент с пила', 'Filework'), d: 'M0 20 ' + Array.from({ length: 13 }, (_, i) => `q5 9 10 0 q5 -5 10 0`).join(' '), text: t('Декоративен ритъм, изрязан на ръка.', 'A decorative rhythm cut by hand.') }
+  { id: 'filework', name: t('Орнамент с пила', 'Filework'), d: 'M0 20 ' + 'q5 9 10 0 q5 -5 10 0 '.repeat(13), text: t('Декоративен ритъм, изрязан на ръка.', 'A decorative rhythm cut by hand.') }
 ]
 
 /** Hotspots on the 520 × 130 anatomy drawing (handle 20–210, blade 210–500). */

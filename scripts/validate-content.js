@@ -16,6 +16,8 @@ import { bank, bankById, quizCategories, buildRound } from '../src/data/quizzes/
 import { achievements, ranks } from '../src/data/achievements/index.js'
 import * as geometry from '../src/data/geometry.js'
 
+import { currentIndex, storyIndex } from './build-story-index.js'
+
 const errors = []; const bad = (m) => errors.push(m)
 const src = new URL('../src/', import.meta.url).pathname
 
@@ -59,7 +61,9 @@ for (const c of chapters) {
   }
   if (!Object.values(c.scenes).some(s => s.choices?.some(x => !x.need))) bad(`${c.id}: no free choice`)
 }
-epilogueNotes.forEach(n => [n.flag, n.not].filter(Boolean).forEach(f => allFlags.has(f) || bad(`epilogue flag ${f}`)))
+epilogueNotes.forEach(n => [n.flag, n.not, n.also].filter(Boolean).forEach(f => allFlags.has(f) || bad(`epilogue flag ${f}`)))
+
+if (currentIndex() !== await storyIndex()) bad('src/data/chapters/meta.js is out of date: run npm run story:index')
 
 // 5. Cross-references
 const img = (k, where) => existsSync(`${src}assets/${k}.webp`) || bad(`${where}: image ${k}`)

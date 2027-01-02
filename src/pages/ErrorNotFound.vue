@@ -1,4 +1,4 @@
-<template><div class="nf"><BrandMark /><h1>{{ t('err.title') }}</h1><p class="lede">{{ t('err.text') }}</p><router-link class="btn solid" to="/">{{ t('err.home') }}</router-link></div></template>
+<template><main class="nf"><BrandMark /><h1>{{ t('err.title') }}</h1><p class="lede">{{ t('err.text') }}</p><router-link class="btn solid" to="/">{{ t('err.home') }}</router-link></main></template>
 <script setup>
 import { useI18n } from 'vue-i18n'
 import BrandMark from '@/components/common/BrandMark.vue'

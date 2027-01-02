@@ -5,7 +5,7 @@
     <div class="chips q-my-md"><button class="chip" :aria-pressed="!sec" @click="sec = ''">{{ t('common.all') }}</button><button v-for="s in sections" :key="s.id" class="chip" :aria-pressed="sec === s.id" @click="sec = s.id">{{ l(s.name) }}</button></div>
     <p class="mute small">{{ t('enc.readCount', { a: user.seen.articles.length, b: articles.length }) }}</p>
     <section v-for="g in groups" :key="g.id" class="section gs"><div class="sec-head"><h2>{{ l(g.name) }}</h2></div>
-      <div class="arts"><router-link v-for="a in g.items" :key="a.id" :to="'/encyclopedia/' + a.id" class="ar"><img :src="image(a.img)" alt="" loading="lazy"><span><b>{{ l(a.title) }}</b><em>{{ l(a.intro) }}</em><span class="meta"><KindTag :kind="a.kind" /><span v-if="user.seen.articles.includes(a.id)" class="rd"><q-icon :name="icons.check" size="16px" /> {{ t('enc.read') }}</span></span></span></router-link></div></section>
+      <div class="arts"><router-link v-for="a in g.items" :key="a.id" :to="'/encyclopedia/' + a.id" class="ar"><img v-bind="pic(a.img, '160px')" alt=""><span><b>{{ l(a.title) }}</b><em>{{ l(a.intro) }}</em><span class="meta"><KindTag :kind="a.kind" /><span v-if="user.seen.articles.includes(a.id)" class="rd"><q-icon :name="icons.check" size="16px" /> {{ t('enc.read') }}</span></span></span></router-link></div></section>
     <EmptyState v-if="!groups.length" :text="t('common.noResults', { q })"><button class="btn" @click="q = ''; kind = ''; sec = ''">{{ t('common.clear') }}</button></EmptyState>
   </q-page>
 </template>
@@ -13,7 +13,7 @@
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { icons } from '@/icons'
-import { image } from '@/utils/images'
+import { pic } from '@/utils/images'
 import { useContent } from '@/composables/useContent'
 import { useUserStore } from '@/stores/user'
 import { articles, sections } from '@/data/encyclopedia'

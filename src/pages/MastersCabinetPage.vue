@@ -1,10 +1,10 @@
 <template>
   <q-page class="cabn"><div class="wrap page-pad"><PageHead :title="t('cab.title')" :lede="t('cab.lede')"><template #actions><router-link class="btn solid" to="/museum/0"><q-icon :name="icons.expand" size="18px" />{{ t('cab.enter') }}</router-link></template></PageHead>
-    <section v-for="(name, w) in wings" :key="w" class="section w"><div class="sec-head"><h2>{{ l(name) }}</h2></div><div class="gal"><router-link v-for="e in exhibits.filter(x => x.wing === w)" :key="e.id" :to="'/museum/' + exhibits.indexOf(e)" class="ex"><span class="fr"><img :src="image(e.img)" :alt="l(e.name)" loading="lazy"></span><b>{{ l(e.name) }}</b><small>{{ l(e.date) }}</small><small>{{ l(e.where) }}</small></router-link></div></section></div></q-page>
+    <section v-for="(name, w) in wings" :key="w" class="section w"><div class="sec-head"><h2>{{ l(name) }}</h2></div><div class="gal"><router-link v-for="e in exhibits.filter(x => x.wing === w)" :key="e.id" :to="'/museum/' + exhibits.indexOf(e)" class="ex"><span class="fr"><img v-bind="pic(e.img)" :alt="l(e.name)"></span><b>{{ l(e.name) }}</b><small>{{ l(e.date) }}</small><small>{{ l(e.where) }}</small></router-link></div></section></div></q-page>
 </template>
 <script setup>
 import { icons } from '@/icons'
-import { image } from '@/utils/images'
+import { pic } from '@/utils/images'
 import { useContent } from '@/composables/useContent'
 import { exhibits, wings } from '@/data/culture'
 import PageHead from '@/components/common/PageHead.vue'

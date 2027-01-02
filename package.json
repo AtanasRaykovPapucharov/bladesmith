@@ -1,7 +1,7 @@
 {
   "name": "bladesmiths-legacy",
-  "version": "1.0.0",
-  "description": "The Bladesmith's Legacy — Наследството на ножаря. Interactive gamebook, museum, academy and knife collection platform.",
+  "version": "1.1.0",
+  "description": "Интерактивна книга-игра, енциклопедия, академия и музей за ножарството. An interactive gamebook, encyclopedia, academy and museum of knife making.",
   "productName": "Наследството на ножаря",
   "author": "",
   "type": "module",
@@ -9,7 +9,10 @@
   "scripts": {
     "dev": "quasar dev",
     "build": "quasar build",
+    "preview": "quasar serve dist/spa --history",
     "postinstall": "quasar prepare",
+    "story:index": "node scripts/build-story-index.js",
+    "thumbs": "node scripts/make-thumbs.js",
     "test:content": "node scripts/validate-content.js"
   },
   "dependencies": {
@@ -23,6 +26,8 @@
     "vue-router": "^5.7.7"
   },
   "devDependencies": {
+    "@fullhuman/postcss-purgecss": "^9.1.0",
+    "@intlify/unplugin-vue-i18n": "^11.3.1",
     "@quasar/app-vite": "^3.11.0"
   },
   "engines": {

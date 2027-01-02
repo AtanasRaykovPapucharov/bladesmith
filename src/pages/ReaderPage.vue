@@ -8,7 +8,7 @@
       <article :key="sceneId" class="sc" :class="[user.reading.width, 's' + user.reading.size]">
         <div v-if="showImg" class="im"><img :src="image(endImg || scene.img || ch.img)" :alt="l(ch.era)"><span class="caption">{{ t('common.render') }}</span></div>
         <div class="col">
-          <p v-if="scene.echo" class="et"><q-icon :name="icons.article" size="18px" />{{ t('reader.echo') }} <KindTag kind="fiction" /></p>
+          <p v-if="scene.echo" class="et"><q-icon :name="icons.article" size="18px" />{{ scene.kicker ? l(scene.kicker) : t('reader.echo') }} <KindTag kind="fiction" /></p>
           <p v-else-if="scene.type === 'challenge'" class="et">{{ t('reader.challenge') }}</p>
           <p v-else-if="scene.type === 'check'" class="et">{{ t('reader.check') }}</p>
           <h1 ref="head" tabindex="-1">{{ l(ending ? ending.title : scene.title) }}</h1>
@@ -17,7 +17,7 @@
 
           <aside v-if="scene.info" class="nf"><div class="rowx between"><h4>{{ l(scene.info.title) }}</h4><KindTag :kind="scene.info.kind" /></div><p>{{ l(scene.info.text) }}</p></aside>
 
-          <div v-for="d in finds" :key="d.id" class="fd"><img :src="image(d.img)" alt=""><div><span class="brass small">{{ t('reader.found') }}, {{ t('book.kinds.' + d.kind).toLowerCase() }}</span><b>{{ l(d.name) }}</b><p>{{ l(d.text) }}</p></div></div>
+          <div v-for="d in finds" :key="d.id" class="fd"><img v-bind="pic(d.img, '116px')" alt=""><div><span class="brass small">{{ t('reader.found') }}, {{ t('book.kinds.' + d.kind).toLowerCase() }}</span><b>{{ l(d.name) }}</b><p>{{ l(d.text) }}</p></div></div>
 
           <ChallengeBox v-if="scene.type === 'challenge'" :scene="scene" @record="(ok, first) => book.record(ch.id, sceneId, ok, first)" @next="go(scene.next)" />
 
@@ -43,14 +43,19 @@
 
 <script setup>
 import { computed, nextTick, ref } from 'vue'
-import { useQuasar } from 'quasar'
+import { useMeta, useQuasar } from 'quasar'
 import { icons } from '@/icons'
-import { image } from '@/utils/images'
+import { confirm } from '@/utils/confirm'
+import { image, pic } from '@/utils/images'
 import { useContent } from '@/composables/useContent'
 import { useBookStore } from '@/stores/book'
 import { useUserStore } from '@/stores/user'
 import { useAppStore } from '@/stores/app'
-import { chapters, chapterById, discoveryById, epilogueNotes, meets } from '@/data/chapters'
+import { chapters } from '@/data/chapters/meta'
+import { loadChapter, loadedChapter } from '@/data/chapters/load'
+import { discoveryById } from '@/data/chapters/discoveries'
+import { endings, epilogueNotes } from '@/data/chapters/endings'
+import { meets } from '@/data/chapters/rules'
 import { knifeById } from '@/data/knives'
 import KindTag from '@/components/common/KindTag.vue'
 import VirtueRow from '@/components/story/VirtueRow.vue'
@@ -60,14 +65,16 @@ import QuestionBlock from '@/components/story/QuestionBlock.vue'
 const props = defineProps({ id: { type: String, required: true } })
 const $q = useQuasar(); const { t, l } = useContent()
 const book = useBookStore(); const user = useUserStore(); const app = useAppStore()
-const ch = book.isUnlocked(props.id) ? chapterById[props.id] : null
+const ch = book.isUnlocked(props.id) ? loadedChapter(props.id) : null
+useMeta(() => ch ? { title: `${ch.n}. ${l(ch.title)}` } : {})
 const sceneId = ref(ch ? (ch.scenes[book.scene[ch.id]] ? book.scene[ch.id] : ch.start) : '')
 const scene = computed(() => ch.scenes[sceneId.value])
 const finds = ref([]); const answered = ref(false); const head = ref(null)
 
 // Text that depends on earlier decisions is resolved when the scene opens.
-const fits = (v) => book.flags.includes(v.flag) && !(v.not && book.flags.includes(v.not))
-const ending = computed(() => scene.value.final ? book.endingData : null)
+const has = (f) => book.flags.includes(f)
+const fits = (v) => has(v.flag) && (!v.also || has(v.also)) && !(v.not && has(v.not)) && v.notEnding !== book.ending
+const ending = computed(() => scene.value.final ? endings[book.ending] : null)
 const endImg = computed(() => ending.value?.img)
 const paras = computed(() => ending.value
   ? [...ending.value.text, ...epilogueNotes.filter(fits).map(n => n.text)]
@@ -78,10 +85,10 @@ const showImg = computed(() => sceneId.value === ch.start || scene.value.img || 
 const reward = computed(() => knifeById[ch.reward])
 const nextCh = computed(() => chapters[ch.n])
 
-function enter (id) { sceneId.value = id; answered.value = false; finds.value = book.enter(ch.id, id).map(d => discoveryById[d]) }
+function enter (id) { sceneId.value = id; answered.value = false; finds.value = book.enter(ch.id, id).map(d => discoveryById[d]); if (scene.value.type === 'end' && nextCh.value) loadChapter(nextCh.value.id).catch(() => {}) }
 async function go (id) { enter(id); await nextTick(); window.scrollTo({ top: 0 }); setTimeout(() => head.value?.focus({ preventScroll: true }), 320) }
 function choose (c) { book.choose(ch.id, sceneId.value, c.i); if (c.ending) book.setEnding(c.ending); go(c.to) }
-const replay = () => $q.dialog({ title: t('reader.replay'), message: t('reader.replayAsk'), cancel: t('common.cancel'), ok: t('reader.replay') }).onOk(() => { book.restartChapter(ch.id); go(ch.start) })
+const replay = () => confirm({ title: t('reader.replay'), message: t('reader.replayAsk'), ok: t('reader.replay') }, () => { book.restartChapter(ch.id); go(ch.start) })
 if (ch) enter(sceneId.value)
 </script>
 

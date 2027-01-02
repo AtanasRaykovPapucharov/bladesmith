@@ -1,7 +1,7 @@
 <template>
-  <q-dialog v-model="open" position="top" @show="input?.focus()" @hide="q = ''">
+  <q-dialog v-model="open" position="top" @hide="q = ''">
     <q-card class="gs">
-      <div class="in"><q-icon :name="icons.search" size="22px" /><input ref="input" v-model="q" :placeholder="t('common.searchHint')" :aria-label="t('common.searchAll')" @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" @keydown.enter="go(hits[at])"><button class="iconbtn" :aria-label="t('common.close')" @click="open = false"><q-icon :name="icons.close" /></button></div>
+      <div class="in"><q-icon :name="icons.search" size="22px" /><input v-model="q" autofocus :placeholder="t('common.searchHint')" :aria-label="t('common.searchAll')" @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" @keydown.enter="go(hits[at])"><button class="iconbtn" :aria-label="t('common.close')" @click="open = false"><q-icon :name="icons.close" /></button></div>
       <ul v-if="hits.length" role="listbox"><li v-for="(h, i) in hits" :key="h.to + h.title"><router-link :to="h.to" role="option" :aria-selected="i === at" :class="{ on: i === at }" @click="open = false" @mouseenter="at = i"><span>{{ h.title }}</span><em>{{ h.type }}</em></router-link></li></ul>
       <p v-else-if="q.trim().length > 1" class="no">{{ t('common.noResults', { q }) }}</p>
     </q-card>
@@ -20,7 +20,7 @@ import { makers, traditions } from '@/data/culture'
 import { articles } from '@/data/encyclopedia'
 import { lessons } from '@/data/academy'
 const open = defineModel({ type: Boolean }); const { t, l } = useContent(); const router = useRouter()
-const q = ref(''); const at = ref(0); const input = ref(null)
+const q = ref(''); const at = ref(0)
 const index = computed(() => [
   ...knives.map(k => ({ n: k.name, to: '/catalogue/' + k.id, type: t('nav.catalogue') })),
   ...articles.map(a => ({ n: a.title, to: '/encyclopedia/' + a.id, type: t('nav.encyclopedia') })),

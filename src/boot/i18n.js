@@ -1,13 +1,7 @@
 import { defineBoot } from '#q-app'
-import { createI18n } from 'vue-i18n'
-import messages from '@/i18n'
-import { readStorage } from '@/utils/storage'
+import { i18n, loadMessages, startLocale } from '@/i18n'
 
-export const i18n = createI18n({
-  legacy: false,
-  locale: readStorage('app')?.lang || 'bg',
-  fallbackLocale: 'bg',
-  messages
+export default defineBoot(async ({ app }) => {
+  await loadMessages(startLocale)
+  app.use(i18n)
 })
-
-export default defineBoot(({ app }) => { app.use(i18n) })

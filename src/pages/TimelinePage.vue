@@ -7,7 +7,7 @@ import { computed, ref } from 'vue'
 import { useContent } from '@/composables/useContent'
 import { useBookStore } from '@/stores/book'
 import { eras, timeline } from '@/data/culture'
-import { chapterById } from '@/data/chapters'
+import { chapterById } from '@/data/chapters/meta'
 import PageHead from '@/components/common/PageHead.vue'
 import KindTag from '@/components/common/KindTag.vue'
 const { t, l } = useContent(); const book = useBookStore(); const era = ref(''); const list = computed(() => timeline.filter(e => !era.value || e.era === era.value))

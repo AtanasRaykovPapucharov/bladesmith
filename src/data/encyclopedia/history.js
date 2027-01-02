@@ -5,7 +5,7 @@ const h = a('history')
 
 export default [
   h('history-of-knife-making', 'images/hero', 'fact', t('История на ножарството', 'History of knife making'),
-    t('Ножът е сред най-старите човешки инструменти и единственият, който сме носили без прекъсване от камъка до праховата металургия.', 'The knife is among the oldest human tools and the only one carried without a break from stone to powder metallurgy.'),
+    t('Ножът е сред най-старите човешки инструменти и сред малкото, които носим без прекъсване от камъка до праховата металургия.', 'The knife is among the oldest human tools and one of the few carried without a break from stone to powder metallurgy.'),
     [t('Първите режещи ръбове се отчупват преди повече от два милиона години. Медта и бронзът носят възможност за поправка и серийно леене, желязото носи достъпност, а стоманата позволява твърдостта да се управлява с топлина.', 'The first cutting edges were struck more than two million years ago. Copper and bronze brought repair and series casting, iron brought availability, and steel made hardness something controlled by heat.'),
       t('От XVIII век металургията отделя производството на стомана от работата на ножаря. Днешният авторски майстор избира между десетки марки, но решава същите задачи: форма, термообработка, дръжка.', 'From the 18th century metallurgy separated steelmaking from the cutler’s work. Today’s custom maker chooses between dozens of grades but solves the same problems: shape, heat treatment, handle.')],
     [t('Повечето ножове в историята са били битови, не военни.', 'Most knives in history were domestic, not military.')], { rel: ['ancient-blades', 'modern-custom'], knives: ['superblade', 'customdrop'], refs: ['london', 'thomasbook'] }),

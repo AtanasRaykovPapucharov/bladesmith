@@ -33,7 +33,7 @@ export default [
     [t('Финишът преди закаляване намалява риска от пукнатини.', 'Finishing before quenching reduces the risk of cracks.')], { rel: ['blade-finishes', 'polishing-techniques'], knives: ['customdrop'], refs: [] }),
   c('handle-fitting', 'materials/olive', 'craft', t('Поставяне на дръжката', 'Handle fitting'),
     t('Никой не хваща стоманата. Хващат това, което си сложил отгоре ѝ.', 'Nobody holds the steel. They hold what you put on it.'),
-    [t('Повърхностите се изравняват, награпавят и обезмасляват. Лепилото запечатва от влага, нитовете носят механично.', 'Surfaces are flattened, roughened and degreased. Adhesive seals against moisture; pins carry the load.'), t('Дръжката се оформя с ръце и затворени очи: първо по-дебела, после по малко. Отнетото не се връща.', 'The handle is shaped by hand with eyes closed: thicker first, then a little at a time. What is removed does not come back.')],
+    [t('Повърхностите се изравняват, награпавят и обезмасляват. Лепилото запечатва от влага, нитовете поемат натоварването.', 'Surfaces are flattened, roughened and degreased. Adhesive seals against moisture; pins carry the load.'), t('Дръжката се оформя с ръце и затворени очи: първо по-дебела, после по малко. Отнетото не се връща.', 'The handle is shaped by hand with eyes closed: thicker first, then a little at a time. What is removed does not come back.')],
     [t('Прекалено силното стягане изстисква лепилото и отслабва връзката.', 'Clamping too hard squeezes the glue out and weakens the joint.')], { rel: ['tang-construction', 'wood', 'assembly'], knives: ['bushcraft', 'karakulak'], refs: [] }),
   c('assembly', 'images/workshop', 'craft', t('Сглобяване', 'Assembly'),
     t('Репетиция, репетиция, лепило.', 'Rehearsal, rehearsal, glue.'),

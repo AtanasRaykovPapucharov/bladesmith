@@ -1,7 +1,7 @@
 <template>
   <div class="cab" :style="{ '--wood': `url(${image('images/wood')})` }">
     <component :is="book.isUnlocked(c.id) ? 'router-link' : 'div'" v-for="c in chapters" :key="c.id" v-bind="book.isUnlocked(c.id) ? { to: '/read/' + c.id } : { 'aria-disabled': true, title: t('book.lockedHint', { n: c.n - 1 }) }" class="dr" :class="{ done: book.isDone(c.id), now: isNow(c), shut: !book.isUnlocked(c.id) }">
-      <span v-if="book.isDone(c.id)" class="in"><img :src="image(knifeById[c.reward].img)" alt="" loading="lazy"></span>
+      <span v-if="book.isDone(c.id)" class="in"><img v-bind="pic(c.rewardImg, '(max-width: 620px) 50vw, 290px')" alt=""></span>
       <span class="front">
         <span class="plate"><b class="num">{{ c.n }}</b><span>{{ l(c.era) }}</span></span>
         <span class="knob" />
@@ -14,9 +14,8 @@
 </template>
 
 <script setup>
-import { chapters } from '@/data/chapters'
-import { knifeById } from '@/data/knives'
-import { image } from '@/utils/images'
+import { chapters } from '@/data/chapters/meta'
+import { image, pic } from '@/utils/images'
 import { useContent } from '@/composables/useContent'
 import { useBookStore } from '@/stores/book'
 

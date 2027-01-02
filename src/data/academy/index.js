@@ -27,7 +27,7 @@ export const lessons = [
   ], t('Сравни 1095, 52100 и AEB-L в Лабораторията. Коя би избрал за нож край морето?', 'Compare 1095, 52100 and AEB-L in the Lab. Which would you choose for a seaside knife?'), { articles: ['carbon-steel', 'stainless-steel', 'hardness', 'toughness'], terms: ['hardness', 'toughness', 'carbide'], quiz: ['m1', 'm2', 's2', 'f6'] }),
   L('anatomy', 1, 'knives/hunting', t('Анатомия на ножа', 'Basic knife anatomy'), t('Да назоваваш частите на ножа на български и английски.', 'Name the parts of a knife in Bulgarian and English.'), [
     [t('Острието', 'The blade'), t('Ръб, гръб, връх, корем, пета, скос, рикасо. Всяка дума е място, на което се взема решение.', 'Edge, spine, tip, belly, heel, bevel, ricasso. Each word is a place where a decision is made.')],
-    [t('Дръжката', 'The handle'), t('Опашка, чирени, нитове, болстер, гард, помел. Добрата дръжка изчезва в ръката.', 'Tang, scales, pins, bolster, guard, pommel. A good handle disappears in the hand.')],
+    [t('Дръжката', 'The handle'), t('Опашка, чирени, нитове, болстер, гард, накрайник. Добрата дръжка изчезва в ръката.', 'Tang, scales, pins, bolster, guard, pommel. A good handle disappears in the hand.')],
     [t('Две езикови капки', 'Two drops of language'), t('„Чирени“ и „кания“ са стари думи, които още работят. Пази ги.', '“Chireni” (scales) and “kaniya” (sheath) are old Bulgarian words still at work. Keep them.')]
   ], t('Отвори Изследователя на анатомията и посочи всички части, без да гледаш имената.', 'Open the Anatomy Explorer and point to every part without looking at the names.'), { articles: ['tang-construction', 'spine', 'blade-profiles'], terms: ['edge', 'spine', 'tang', 'scales', 'bolster', 'ricasso'], quiz: ['f2', 'g3', 't3'], diagram: 'anatomy' }),
   L('materials-tools', 1, 'materials/files', t('Материали и инструменти', 'Materials and tools'), t('Да съставиш смислен първи комплект.', 'Put together a sensible first kit.'), [
@@ -59,7 +59,7 @@ export const lessons = [
   L('finishing', 2, 'materials/pattern-ladder', t('Техники на довършване', 'Finishing techniques'), t('Да водиш повърхността от груба до завършена, без да прескачаш.', 'Take a surface from rough to finished without skipping steps.'), [
     [t('Зърно след зърно', 'Grit after grit'), t('Сменяй посоката с всяка зърнистост и чакай старите следи да изчезнат.', 'Change direction with each grit and wait for the old marks to vanish.')],
     [t('Една посока накрая', 'One direction at the end'), t('Последните движения са дълги, равни и само в едната посока.', 'The last strokes are long, even and in one direction only.')],
-    [t('Избор по работа', 'Choose by use'), t('Огледало за витрината, сатен за кухнята, камъчета за гората.', 'Mirror for the display, satin for the kitchen, stonewash for the woods.')]
+    [t('Избор по работа', 'Choose by use'), t('Огледало за витрината, сатен за кухнята, обработка с камъчета за гората.', 'Mirror for the display, satin for the kitchen, stonewash for the woods.')]
   ], t('Довърши малко парче стомана до 400 и го снимай на странична светлина.', 'Finish a small piece of steel to 400 grit and photograph it in raking light.'), { articles: ['finishing', 'blade-finishes', 'polishing-techniques'], terms: ['satin-finish', 'etching'], quiz: ['w7', 'w6', 'w4'] }),
 
   L('metallurgy', 3, 'materials/micro-martensite', t('Металургия', 'Metallurgy'), t('Да четеш микроструктурата като текст.', 'Read microstructure like a text.'), [

@@ -12,9 +12,25 @@ Node.js 22.22 or newer (even-numbered release).
 ```bash
 npm install
 npm run dev            # development server with hot reload
-npm run build          # production build in dist/spa (any static host)
+npm run build          # production build in dist/spa
+npm run preview        # serves that build locally
 npm run test:content   # checks translations, story graph, links and images
 ```
+
+## Deploy / Публикуване
+
+**Vercel:** import the repository. `vercel.json` already sets the build command, the output folder, the rewrite that makes addresses such as `/catalogue/karakulak` open directly, long-term caching for hashed files and the security headers. Nothing has to be configured in the dashboard.
+
+The Content Security Policy allows only the site's own files. If you add analytics, external fonts or an API, extend `script-src`, `font-src` or `connect-src` in `vercel.json`.
+
+**Other hosts:** send every address without a file to `/index.html`. If the host has no rewrite rules, build with hash addresses:
+
+```bash
+ROUTER_MODE=hash npm run build
+PUBLIC_PATH=/my-folder/ npm run build     # when the site is not at the root of the domain
+```
+
+Old `/#/…` bookmarks are redirected automatically.
 
 ## What is inside
 
@@ -41,11 +57,16 @@ npm run test:content   # checks translations, story graph, links and images
 - Photographs are downscaled and stored in IndexedDB, because localStorage is limited to about 5 MB. *Profile → Data* makes a full JSON backup including photographs.
 - Story virtues and flags are derived from recorded choices, so replaying a chapter never counts a decision twice.
 
+- **Loading.** The stores use a light story index (`src/data/chapters/meta.js`, generated before every dev or build run); the text of a chapter loads when it is opened. Search, achievements, the lower half of the home page and the second language load on demand.
+- **First screen.** `scripts/early-files.js` writes the hashed names of the files it needs into `index.html`, and `public/theme.js` requests them early and applies the saved theme before the first paint.
+- **Styles.** `postcss.config.js` removes the parts of Quasar's stylesheet the app does not use. It reads the templates, so a new `<q-…>` component is picked up by itself. Scrollbars, sliders and edge fades are in `src/css/scroll.scss`; give a sideways-scrolling block the class `scroll-x`.
+- **Pictures in lists** use `v-bind="pic('knives/chef')"`, which adds a 480 px version for small screens.
+
 ### Adding content
 
 - **Chapter scene:** edit `src/data/chapters/chNN.js`. Scene types: `story`, `challenge` (`angle`, `heat`, `pairs`, `order`, `design`), `check`, `end`. Choices may set a `flag`, add virtues with `v`, and require something with `need`. `variants` show text only when a flag is set.
-- **Knife:** add a record in `src/data/knives/index.js` and a picture `src/assets/knives/<id>.webp`. It appears in the catalogue, search, comparison and quizzes.
-- Run `npm run test:content` afterwards.
+- **Knife:** add a record in `src/data/knives/index.js` and a picture `src/assets/knives/<id>.webp`. It appears in the catalogue, search, comparison and quizzes. Then make the small copies: `npm install --no-save sharp && npm run thumbs`.
+- Run `npm run test:content` afterwards. After changing chapters while the dev server runs, also `npm run story:index`.
 
 ## Images
 
@@ -53,6 +74,6 @@ All pictures are original 3D reconstructions and procedural illustrations made f
 
 ## Accuracy
 
-Claims carry a label: fact, typical value, manufacturer data, craft experience, interpretation, legend or fiction. Steel ratings are those published by Larrin Thomas (Knife Steel Nerds) as reproduced by Knife Informer; 12C27 has no published rating there and is shown without one. Ease of sharpening and handle-material scores are editorial estimates. The Kamenarov family and the present-day characters are fictional.
+Claims carry a label: fact, typical value, manufacturer data, craft experience, interpretation, legend or fiction. Steel ratings are those published by Larrin Thomas (Knife Steel Nerds) as reproduced by Knife Informer, and MagnaCut shows the rating of the original Crucible version; 12C27 has no published rating there and is shown without one. Ease of sharpening and handle-material scores are editorial estimates. The Kamenarov family and the present-day characters are fictional.
 
 Take heat-treatment temperatures from your steel's datasheet, not from this app.

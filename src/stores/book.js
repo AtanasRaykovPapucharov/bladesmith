@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
-import { chapters, chapterById, discoveryById, endings } from '@/data/chapters'
+import { chapters, chapterById } from '@/data/chapters/meta'
+import { discoveryById } from '@/data/chapters/discoveries'
 
 /**
  * Story state. Virtues and flags are *derived* from the recorded choices, so replaying
@@ -49,7 +50,6 @@ export const useBookStore = defineStore('book', {
     },
     chapterPercent: (s) => (id) => s.done.includes(id) ? 100 : Math.round(Math.min(0.9, (s.visited[id]?.length || 0) / chapterById[id].length) * 100),
     foundItems: (s) => s.found.map(id => discoveryById[id]).filter(Boolean),
-    endingData: (s) => endings[s.ending] || null,
     started: (s) => Object.keys(s.visited).length > 0
   },
   actions: {

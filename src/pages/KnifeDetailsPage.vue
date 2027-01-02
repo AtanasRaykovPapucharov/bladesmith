@@ -13,7 +13,7 @@
       <section class="section"><div class="sec-head"><h2>{{ t('cat.similar') }}</h2></div><div class="grid of4"><KnifeTile v-for="x in similar" :key="x.id" :knife="x" /></div></section>
     </div>
   </q-page>
-  <q-page v-else class="wrap page-pad"><EmptyState :text="t('cat.notFound')"><router-link class="btn" to="/catalogue">{{ t('cat.title') }}</router-link></EmptyState></q-page>
+  <q-page v-else class="wrap page-pad"><EmptyState page :text="t('cat.notFound')"><router-link class="btn" to="/catalogue">{{ t('cat.title') }}</router-link></EmptyState></q-page>
 </template>
 <script setup>
 import { computed } from 'vue'

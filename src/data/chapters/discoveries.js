@@ -23,3 +23,5 @@ export const discoveries = [
   { id: 'stainless', kind: 'material', img: 'knives/petty', name: t('Неръждаема стомана', 'Stainless steel'), text: t('Достатъчно разтворен хром образува пасивен слой, който се възстановява сам.', 'Enough dissolved chromium forms a passive layer that heals itself.') },
   { id: 'twelfth', kind: 'artefact', img: 'knives/customdrop', name: t('Дванайсетият нож', 'The twelfth knife'), text: t('Твоят. Още топъл от маслото.', 'Yours. Still warm from the oil.') }
 ]
+
+export const discoveryById = Object.fromEntries(discoveries.map(d => [d.id, d]))
